@@ -1,0 +1,9 @@
+node_modules
+npm-debug.log
+.DS_Store
+build
+.env
+backend/dev.db
+backend/dev.db-journal
+backend/node_modules
+frontend/node_modules

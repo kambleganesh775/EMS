@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("Volunteer") // Admin, Party Manager, Volunteer, Viewer
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Candidate {
+  id           Int      @id @default(autoincrement())
+  name         String
+  party        String
+  electionType String   // MP, MLA, Municipal, ZP
+  ward         String?
+  booth        String?
+  profileImage String?
+  manifesto    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Voter {
+  id        Int      @id @default(autoincrement())
+  voterId   String   @unique
+  name      String
+  age       Int
+  gender    String
+  ward      String
+  booth     String
+  tag       String?  // Supporter, Undecided, Opposition
+  phone     String?
+  address   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CampaignEvent {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  date        DateTime
+  location    String
+  ward        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
